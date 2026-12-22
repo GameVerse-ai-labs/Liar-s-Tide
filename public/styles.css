@@ -55,6 +55,10 @@ h2 {
   color: var(--muted);
 }
 
+#reveal-line {
+  min-height: 5.6em;
+}
+
 .how-list {
   margin: 0;
   padding-left: 1.2rem;
@@ -82,6 +86,7 @@ h2 {
 
 .instruction {
   font-weight: 600;
+  min-height: 2.8em;
 }
 
 button,
@@ -151,8 +156,9 @@ input {
   display: block;
   width: 100%;
   height: auto;
-  background: #fff;
-  border: 1px solid #bbb;
+  background: #07111f;
+  border: 1px solid #1b314d;
+  touch-action: manipulation;
 }
 
 .tile-actions {
