@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liar's Tide</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Liar's Tide</h1>
+
+      <section id="lobby" class="panel" aria-labelledby="lobby-heading">
+        <h2 id="lobby-heading">Private room</h2>
+        <p class="hint">Create a room and share the 4-letter code, or join with a code.</p>
+
+        <button id="create-btn" type="button">Create room</button>
+
+        <form id="join-form" class="join-form">
+          <label for="code-input">Room code</label>
+          <input
+            id="code-input"
+            name="code"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="4"
+            placeholder="ABCD"
+            aria-describedby="error"
+          />
+          <button id="join-btn" type="submit">Join room</button>
+        </form>
+
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section id="room" class="panel" hidden aria-labelledby="room-heading">
+        <h2 id="room-heading">Room</h2>
+        <p class="code-line">
+          Code: <strong id="room-code" class="room-code"></strong>
+        </p>
+        <p id="room-status" class="status"></p>
+        <div class="board-wrap">
+          <canvas id="board" width="360" height="360" aria-label="5 by 5 board labeled A1 to E5"></canvas>
+        </div>
+        <button id="leave-btn" type="button">Leave room</button>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
