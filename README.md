@@ -71,6 +71,8 @@ The figure uses materials named `Cloak` and `Lantern`, so those colors can be ch
 
 Wrong codes still show **No room found with that code.** A third join still shows **That room is full.**
 
-If a player disconnects, the match pauses for 60 seconds so they can rejoin the same tab. After that, the other player wins.
+If a player disconnects, the match pauses for 60 seconds so they can rejoin the same tab. After that, the other player wins. The page shows when the connection drops, when it is rejoining, and how long the pause has left.
+
+Use **Sound on** or **Sound off** to mute the warning, move, sink, and win or lose sounds. On a phone, the match buttons stay large enough to tap, and the board uses the screen width.
 
 Rooms live in memory. Restarting the server clears them.
