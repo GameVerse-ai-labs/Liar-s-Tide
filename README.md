@@ -19,9 +19,11 @@ npm test
 
 The tests cover the match rules and check that hidden information is not sent to the wrong player.
 
+The board uses Three.js and the models in `public/models/` when WebGL is available. If WebGL is off, including `?webgl=0`, the same match uses the 2D board.
+
 ## Regenerate the Blender models
 
-The game still draws the 2D board. The models are stored for later and are not loaded yet.
+The models are loaded by the 3D board.
 
 The stage 1 grass tile and hooded figure stay as they are:
 
@@ -43,13 +45,16 @@ The scripts write models under `public/models/` and previews under `blender/prev
 
 The figure uses materials named `Cloak` and `Lantern`, so those colors can be changed later. Its animations are `idle`, `hop`, and `sink`. The bottle and scroll are separate models. Props stay low and small so they do not cover a player or a tile label.
 
-## See the restyled board in two browser tabs
+## See the 3D board in two browser tabs
 
 1. Start the server and open two tabs at [http://localhost:3000](http://localhost:3000).
 2. In tab 1, click **Create room**. In tab 2, join with the 4-letter code.
-3. Both tabs should show an isometric island of chunky blocks in a dark navy sea, with hooded figures holding amber and coral lanterns.
-4. Play a turn. After both moves, the sinking tiles shake for half a second, crack, tilt, and slide underwater with ripples.
-5. If the device uses reduced motion, the sink animation is skipped and the tile is gone without shaking.
+3. Both tabs should show a night island of sand, grass, and stone tiles, with hooded figures holding amber and coral lanterns. Labels read You and Opponent.
+4. Highlighted tiles are the ones you can warn or move to. The tile threatening your opponent has a red glow.
+5. After both warnings, a bottle and scroll appear with the warning text. After both moves, the screen dims, both figures hop, then pause for 1 second. Sinking tiles shake for half a second, crack, tilt, and slide underwater with ripples and bubbles. A figure standing on a sinking tile sinks, and that lantern fades.
+6. As more tiles sink, the waves and sky get stormier.
+7. Open [http://localhost:3000/?webgl=0](http://localhost:3000/?webgl=0) to use the 2D board.
+8. If the device uses reduced motion, hops and sinking snap to the result without the long animation.
 
 ## Play a match in two browser tabs
 

@@ -148,17 +148,80 @@ input {
 }
 
 .board-wrap {
+  position: relative;
   width: 100%;
   margin: 0.5rem 0 1rem;
 }
 
-#board {
+#board,
+#board-3d {
   display: block;
   width: 100%;
   height: auto;
   background: #07111f;
   border: 1px solid #1b314d;
   touch-action: manipulation;
+}
+
+#board[hidden] {
+  display: none;
+}
+
+.board-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tile-label,
+.player-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(8, 16, 14, 0.85);
+  white-space: nowrap;
+}
+
+.tile-label {
+  color: #f4efe4;
+  font-size: 0.78rem;
+}
+
+.player-label {
+  font-size: 0.72rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.3rem;
+  background: rgba(8, 14, 24, 0.72);
+}
+
+.player-label.you {
+  color: #f0b24a;
+}
+
+.player-label.opponent {
+  color: #ef8a82;
+}
+
+.board-dim {
+  position: absolute;
+  inset: 0;
+  background: #02060c;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms linear;
+}
+
+.bottle-note {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  top: 0.4rem;
+  margin: 0;
+  padding: 0.25rem 0.4rem;
+  color: #f4efe4;
+  background: rgba(8, 14, 24, 0.72);
+  font-size: 0.78rem;
+  pointer-events: none;
 }
 
 .tile-actions {
