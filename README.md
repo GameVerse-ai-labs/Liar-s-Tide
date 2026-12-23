@@ -51,10 +51,11 @@ The figure uses materials named `Cloak` and `Lantern`, so those colors can be ch
 2. In tab 1, click **Create room**. In tab 2, join with the 4-letter code.
 3. Both tabs should show a night island of sand, grass, and stone tiles, with hooded figures holding amber and coral lanterns. Labels read You and Opponent.
 4. Highlighted tiles are the ones you can warn or move to. The tile threatening your opponent has a red glow.
-5. After both warnings, a bottle and scroll appear with the warning text. After both moves, the screen dims, both figures hop, then pause for 1 second. Sinking tiles shake for half a second, crack, tilt, and slide underwater with ripples and bubbles. A figure standing on a sinking tile sinks, and that lantern fades.
-6. As more tiles sink, the waves and sky get stormier.
-7. Open [http://localhost:3000/?webgl=0](http://localhost:3000/?webgl=0) to use the 2D board.
-8. If the device uses reduced motion, hops and sinking snap to the result without the long animation.
+5. After both warnings, a bottle and scroll appear with the warning text. After both moves, the screen dims, both figures hop, then pause. Sinking tiles shake, crack, tilt, and slide underwater with ripples and bubbles. A figure standing on a sinking tile sinks, and that lantern fades.
+6. If a round ends, a winner screen says who won and who lost. It stays up for several seconds, then the next round starts. A tied sink says the round will be replayed.
+7. As more tiles sink, the waves and sky get stormier.
+8. Open [http://localhost:3000/?webgl=0](http://localhost:3000/?webgl=0) to use the 2D board.
+9. If the device uses reduced motion, hops and sinking snap to the result without the long animation.
 
 ## Play a match in two browser tabs
 
@@ -65,7 +66,7 @@ The figure uses materials named `Cloak` and `Lantern`, so those colors can be ch
 5. Each tab shows the phase, timer, score as You vs Opponent, and what to do next. You only see the tile threatening your opponent.
 6. In each tab, send a warning by tapping a highlighted tile or a **Warn** button.
 7. After both warnings appear, move or stay. Moves stay hidden until both players have chosen.
-8. The tiles shake, crack, and sink into the night sea. Warnings are marked true or a lie, and the next turn or round begins.
+8. The tiles shake, crack, and sink into the night sea. Warnings are marked true or a lie. If the round ends, the winner screen stays up before the next round begins.
 9. First to 2 round wins takes the match. Both players can offer a rematch.
 
 Wrong codes still show **No room found with that code.** A third join still shows **That room is full.**

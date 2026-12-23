@@ -23,6 +23,15 @@ function instructionFor(match, seat) {
     }
     return 'You lost the match. Offer a rematch if you want to play again.';
   }
+  if (match.phase === 'roundResult') {
+    if (match.lastReveal && match.lastReveal.replay) {
+      return 'Both players sank. The round will be replayed.';
+    }
+    if (match.roundWinner === seat) {
+      return 'You won the round. The next round starts shortly.';
+    }
+    return 'You lost the round. The next round starts shortly.';
+  }
   if (match.phase === 'warning') {
     if (match.players[seat].warningSent) {
       return 'Warning sent. Waiting for the other player.';
@@ -51,6 +60,9 @@ function phaseLabel(match) {
   if (match.phase === 'matchOver') {
     return 'Match over';
   }
+  if (match.phase === 'roundResult') {
+    return match.lastReveal && match.lastReveal.replay ? 'Replay' : 'Round over';
+  }
   return match.phase;
 }
 
@@ -58,7 +70,9 @@ function viewFor(match, seat, extras = {}) {
   const you = match.players[seat];
   const opponentSeat = otherSeat(seat);
   const opponent = match.players[opponentSeat];
-  const warningsPublic = match.phase === 'move' || match.phase === 'matchOver';
+  const warningsPublic =
+    match.phase === 'move' || match.phase === 'matchOver' || match.phase === 'roundResult';
+  const resultHold = match.phase === 'roundResult' || match.phase === 'matchOver';
 
   const view = {
     code: extras.code || null,
@@ -85,9 +99,9 @@ function viewFor(match, seat, extras = {}) {
       moveSent: opponent.moveSent,
       rematch: opponent.rematch,
     },
-    seenThreat: match.phase === 'matchOver' ? null : match.threats[opponentSeat],
-    warningTiles: reach(opponent.tile, match.sunk),
-    moveTiles: reach(you.tile, match.sunk),
+    seenThreat: resultHold ? null : match.threats[opponentSeat],
+    warningTiles: resultHold ? [] : reach(opponent.tile, match.sunk),
+    moveTiles: resultHold ? [] : reach(you.tile, match.sunk),
     lastReveal: match.lastReveal,
     matchWinner: match.matchWinner,
     paused: match.paused,

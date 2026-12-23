@@ -8,6 +8,7 @@ const {
   sendWarning,
   sendMove,
   timeoutPhase,
+  continueAfterResult,
   requestRematch,
 } = require('../game/engine');
 
@@ -128,6 +129,12 @@ describe('rules', () => {
     assert.equal(match.lastReveal.out[0], true);
     assert.equal(match.lastReveal.out[1], false);
     assert.equal(match.scores[1], 1);
+    assert.equal(match.phase, 'roundResult');
+    assert.equal(match.round, 1);
+    assert.equal(match.players[0].tile, 'A1');
+    assert.equal(match.sunk.has('A1'), true);
+    assert.equal(continueAfterResult(match).ok, true);
+    assert.equal(match.phase, 'warning');
     assert.equal(match.round, 2);
     assert.equal(match.players[0].tile, 'A1');
     assert.equal(match.players[1].tile, 'E5');
@@ -139,7 +146,9 @@ describe('rules', () => {
     playTurn(match, 'E5', 'A1', 'A1', 'E5');
     assert.equal(match.lastReveal.replay, true);
     assert.deepEqual(match.scores, [0, 0]);
+    assert.equal(match.phase, 'roundResult');
     assert.equal(match.round, 1);
+    assert.equal(continueAfterResult(match).ok, true);
     assert.equal(match.players[0].tile, 'A1');
     assert.equal(match.sunk.size, 0);
   });
@@ -147,6 +156,8 @@ describe('rules', () => {
   it('ends the match at 2 round wins and starts a rematch when both agree', () => {
     const match = matchWithPicks([0, 0, 0, 0, 0, 0]);
     playTurn(match, 'D4', 'A1', 'A1', 'E5');
+    assert.equal(match.phase, 'roundResult');
+    continueAfterResult(match);
     playTurn(match, 'D4', 'A1', 'A1', 'E5');
     assert.equal(match.scores[1], 2);
     assert.equal(match.phase, 'matchOver');

@@ -4,6 +4,7 @@ const {
   START_TILES,
   WARNING_MS,
   MOVE_MS,
+  RESULT_MS,
   WINS_NEEDED,
   reach,
   isTile,
@@ -119,29 +120,23 @@ function resolveTurn(match) {
     matchWinner: null,
   };
 
-  if (bothOut) {
-    match.lastReveal = reveal;
-    startRound(match);
-    match.lastReveal = reveal;
-    return;
-  }
-
-  if (oneOut) {
-    const winner = out[0] ? 1 : 0;
-    match.scores[winner] += 1;
-    reveal.roundWinner = winner;
-    match.roundWinner = winner;
-    if (match.scores[winner] >= WINS_NEEDED) {
-      match.phase = 'matchOver';
-      match.matchWinner = winner;
-      match.deadline = 0;
-      reveal.matchWinner = winner;
-      match.lastReveal = reveal;
-      return;
+  if (bothOut || oneOut) {
+    if (oneOut) {
+      const winner = out[0] ? 1 : 0;
+      match.scores[winner] += 1;
+      reveal.roundWinner = winner;
+      match.roundWinner = winner;
+      if (match.scores[winner] >= WINS_NEEDED) {
+        match.phase = 'matchOver';
+        match.matchWinner = winner;
+        match.deadline = 0;
+        reveal.matchWinner = winner;
+        match.lastReveal = reveal;
+        return;
+      }
     }
-    match.round += 1;
-    match.lastReveal = reveal;
-    startRound(match);
+    match.phase = 'roundResult';
+    match.deadline = match.now() + match.resultMs;
     match.lastReveal = reveal;
     return;
   }
@@ -158,6 +153,7 @@ function createMatch(options = {}) {
     now: options.now || (() => Date.now()),
     warningMs: options.warningMs || WARNING_MS,
     moveMs: options.moveMs || MOVE_MS,
+    resultMs: options.resultMs || RESULT_MS,
     scores: [0, 0],
     round: 1,
     turn: 1,
@@ -202,6 +198,9 @@ function sendWarning(match, seat, tile) {
   if (match.phase === 'matchOver') {
     return fail('The match is over.');
   }
+  if (match.phase === 'roundResult') {
+    return fail('Wait for the next round.');
+  }
   if (match.phase !== 'warning') {
     return fail('Wait for the warning phase.');
   }
@@ -233,6 +232,9 @@ function sendMove(match, seat, tile) {
   }
   if (match.phase === 'matchOver') {
     return fail('The match is over.');
+  }
+  if (match.phase === 'roundResult') {
+    return fail('Wait for the next round.');
   }
   if (match.phase !== 'move') {
     return fail('Wait for the move phase.');
@@ -284,6 +286,21 @@ function timeoutPhase(match) {
     resolveTurn(match);
     return ok();
   }
+  if (match.phase === 'roundResult') {
+    return continueAfterResult(match);
+  }
+  return ok();
+}
+
+function continueAfterResult(match) {
+  if (match.phase !== 'roundResult') {
+    return fail('The round result is not waiting.');
+  }
+  const replay = Boolean(match.lastReveal && match.lastReveal.replay);
+  if (!replay) {
+    match.round += 1;
+  }
+  startRound(match);
   return ok();
 }
 
@@ -323,7 +340,7 @@ function resumeMatch(match) {
     return;
   }
   match.paused = false;
-  if (match.phase === 'warning' || match.phase === 'move') {
+  if (match.phase === 'warning' || match.phase === 'move' || match.phase === 'roundResult') {
     match.deadline = match.now() + (match.pauseRemaining || 0);
   }
   match.pauseRemaining = null;
@@ -346,6 +363,7 @@ module.exports = {
   sendWarning,
   sendMove,
   timeoutPhase,
+  continueAfterResult,
   requestRematch,
   pauseMatch,
   resumeMatch,
