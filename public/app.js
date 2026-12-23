@@ -20,12 +20,12 @@
   const rematchBtn = document.getElementById('rematch-btn');
   const leaveBtn = document.getElementById('leave-btn');
   const canvas = document.getElementById('board');
+  const board = window.LiarsBoard.createBoard(canvas);
 
   const socket = io();
   const STORE_KEY = 'liars-tide-seat';
   let view = null;
   let timerTick = null;
-  let layout = null;
 
   function showError(message) {
     errorEl.hidden = !message;
@@ -64,6 +64,7 @@
     howTo.hidden = false;
     roomPanel.hidden = true;
     stopTimer();
+    board.stop();
   }
 
   function showRoom() {
@@ -178,88 +179,6 @@
     showActionError('');
   }
 
-  function tileAtPoint(cssX, cssY) {
-    if (!layout) {
-      return null;
-    }
-    const col = Math.floor((cssX - layout.label) / layout.cell);
-    const row = Math.floor((cssY - layout.label) / layout.cell);
-    if (col < 0 || col > 4 || row < 0 || row > 4) {
-      return null;
-    }
-    return `${['A', 'B', 'C', 'D', 'E'][col]}${row + 1}`;
-  }
-
-  function drawBoard() {
-    const wrap = canvas.parentElement;
-    const cssSize = Math.max(240, Math.floor(wrap.clientWidth));
-    const dpr = window.devicePixelRatio || 1;
-    canvas.style.width = `${cssSize}px`;
-    canvas.style.height = `${cssSize}px`;
-    canvas.width = Math.floor(cssSize * dpr);
-    canvas.height = Math.floor(cssSize * dpr);
-
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, cssSize, cssSize);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, cssSize, cssSize);
-
-    const label = Math.max(22, Math.round(cssSize * 0.1));
-    const grid = cssSize - label;
-    const cell = grid / 5;
-    const files = ['A', 'B', 'C', 'D', 'E'];
-    layout = { label, cell, cssSize };
-
-    const sunk = new Set((view && view.sunk) || []);
-    const warningTiles = new Set((view && view.phase === 'warning' && view.warningTiles) || []);
-    const moveTiles = new Set((view && view.phase === 'move' && view.moveTiles) || []);
-
-    ctx.strokeStyle = '#222222';
-    ctx.fillStyle = '#1a1a1a';
-    ctx.lineWidth = 1;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = `${Math.max(12, Math.round(cell * 0.28))}px system-ui, sans-serif`;
-    for (let col = 0; col < 5; col += 1) {
-      ctx.fillText(files[col], label + col * cell + cell / 2, label / 2);
-    }
-    for (let row = 0; row < 5; row += 1) {
-      ctx.fillText(String(row + 1), label / 2, label + row * cell + cell / 2);
-    }
-
-    ctx.font = `${Math.max(11, Math.round(cell * 0.24))}px system-ui, sans-serif`;
-    for (let row = 0; row < 5; row += 1) {
-      for (let col = 0; col < 5; col += 1) {
-        const tile = `${files[col]}${row + 1}`;
-        const x = label + col * cell;
-        const y = label + row * cell;
-        if (sunk.has(tile)) {
-          ctx.fillStyle = '#cfcfcf';
-        } else if (view && view.seenThreat === tile) {
-          ctx.fillStyle = '#f3d27a';
-        } else if (moveTiles.has(tile) || warningTiles.has(tile)) {
-          ctx.fillStyle = '#e8eef8';
-        } else {
-          ctx.fillStyle = '#ffffff';
-        }
-        ctx.fillRect(x, y, cell, cell);
-        ctx.strokeRect(x + 0.5, y + 0.5, cell, cell);
-        ctx.fillStyle = '#1a1a1a';
-        ctx.fillText(tile, x + cell / 2, y + cell / 2 - 6);
-
-        const marks = [];
-        if (view && view.you.tile === tile) marks.push('You');
-        if (view && view.opponent.tile === tile) marks.push('Them');
-        if (marks.length) {
-          ctx.font = `${Math.max(10, Math.round(cell * 0.18))}px system-ui, sans-serif`;
-          ctx.fillText(marks.join('/'), x + cell / 2, y + cell / 2 + 10);
-          ctx.font = `${Math.max(11, Math.round(cell * 0.24))}px system-ui, sans-serif`;
-        }
-      }
-    }
-  }
-
   function renderView(next) {
     view = next;
     showRoom();
@@ -279,7 +198,7 @@
     }
     renderReveal(next);
     renderActions(next);
-    drawBoard();
+    board.setView(next);
     startTimer();
   }
 
@@ -342,7 +261,7 @@
       return;
     }
     const rect = canvas.getBoundingClientRect();
-    const tile = tileAtPoint(event.clientX - rect.left, event.clientY - rect.top);
+    const tile = board.tileAt(event.clientX - rect.left, event.clientY - rect.top);
     if (!tile) {
       return;
     }
@@ -384,7 +303,7 @@
 
   window.addEventListener('resize', () => {
     if (view) {
-      drawBoard();
+      board.resize();
     }
   });
 
