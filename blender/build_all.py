@@ -1,4 +1,7 @@
-"""Regenerate the grass tile and hooded figure."""
+"""Regenerate the remaining Blender models and the overview preview.
+
+The stage 1 grass tile and hooded figure stay as they are.
+"""
 
 import runpy
 from pathlib import Path
@@ -11,5 +14,5 @@ def run(script):
 
 
 if __name__ == "__main__":
-    run("build_grass_tile.py")
-    run("build_hooded_figure.py")
+    run("build_remaining_models.py")
+    run("render_all_preview.py")

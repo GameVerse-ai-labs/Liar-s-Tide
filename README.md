@@ -21,23 +21,27 @@ The tests cover the match rules and check that hidden information is not sent to
 
 ## Regenerate the Blender models
 
-This stage stores a grass tile and a hooded figure. The game still draws the 2D board. The models are not loaded yet.
+The game still draws the 2D board. The models are stored for later and are not loaded yet.
+
+The stage 1 grass tile and hooded figure stay as they are:
 
 ```bash
 sh blender/setup.sh
+blender/.venv/bin/python blender/build_grass_tile.py
+blender/.venv/bin/python blender/build_hooded_figure.py
+```
+
+The remaining tiles, cracked tiles, bottle, scroll, and props are rebuilt with:
+
+```bash
 blender/.venv/bin/python blender/build_all.py
 ```
 
 If `blender/.venv` is missing, `setup.sh` tries an official Linux build, then apt, then the `bpy` package with Python 3.13. On this workspace the working runtime is `bpy` 5.3.1.
 
-The scripts write:
+The scripts write models under `public/models/` and previews under `blender/previews/`, including `blender/previews/all-models.png`.
 
-- `public/models/grass-tile.glb`
-- `public/models/hooded-figure.glb`
-- `blender/previews/grass-tile.png`
-- `blender/previews/hooded-figure.png`
-
-The figure uses materials named `Cloak` and `Lantern`, so those colors can be changed later. Its animations are `idle`, `hop`, and `sink`.
+The figure uses materials named `Cloak` and `Lantern`, so those colors can be changed later. Its animations are `idle`, `hop`, and `sink`. The bottle and scroll are separate models. Props stay low and small so they do not cover a player or a tile label.
 
 ## See the restyled board in two browser tabs
 
