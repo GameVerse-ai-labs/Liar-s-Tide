@@ -11,6 +11,8 @@ npm start
 
 Open [http://localhost:3000](http://localhost:3000).
 
+To run the game on a server other computers can reach, follow [DEPLOY.md](DEPLOY.md).
+
 ## Run the tests
 
 ```bash
