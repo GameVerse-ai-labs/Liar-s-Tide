@@ -256,11 +256,12 @@
     });
   });
 
-  canvas.addEventListener('click', (event) => {
+  canvas.parentElement.addEventListener('click', (event) => {
     if (!view) {
       return;
     }
-    const rect = canvas.getBoundingClientRect();
+    const active = board.canvas ? board.canvas() : canvas;
+    const rect = active.getBoundingClientRect();
     const tile = board.tileAt(event.clientX - rect.left, event.clientY - rect.top);
     if (!tile) {
       return;
