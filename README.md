@@ -4,12 +4,26 @@ A two-player browser game. Create a private room, share the 4-letter code, and p
 
 ## Run locally
 
+On a Mac or on Linux, in a terminal:
+
 ```bash
 npm install
 npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+On Windows, open Command Prompt and run:
+
+```bat
+cd Liar-s-Tide
+git checkout main
+git pull
+npm.cmd install
+npm.cmd start
+```
+
+Then open [http://localhost:3000](http://localhost:3000). Use a path to the `Liar-s-Tide` folder if Command Prompt is not already beside it.
 
 To run the game on a server other computers can reach, follow [DEPLOY.md](DEPLOY.md).
 
