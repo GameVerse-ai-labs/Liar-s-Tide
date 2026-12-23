@@ -5,6 +5,7 @@ const START_TILES = ['A1', 'E5'];
 const WARNING_MS = 30000;
 const MOVE_MS = 20000;
 const DISCONNECT_MS = 60000;
+const RESULT_MS = 12000;
 const WINS_NEEDED = 2;
 
 function allTiles() {
@@ -64,6 +65,7 @@ module.exports = {
   WARNING_MS,
   MOVE_MS,
   DISCONNECT_MS,
+  RESULT_MS,
   WINS_NEEDED,
   allTiles,
   formatTile,

@@ -10,6 +10,7 @@ const {
   sendWarning,
   sendMove,
   timeoutPhase,
+  continueAfterResult,
   requestRematch,
   pauseMatch,
   resumeMatch,
@@ -121,7 +122,11 @@ function createGameServer(options = {}) {
       if (!room.game || room.game.paused) {
         return;
       }
-      timeoutPhase(room.game);
+      if (room.game.phase === 'roundResult') {
+        continueAfterResult(room.game);
+      } else {
+        timeoutPhase(room.game);
+      }
       emitViews(room);
       schedulePhaseTimer(room);
     }, wait);

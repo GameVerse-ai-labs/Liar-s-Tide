@@ -20,6 +20,10 @@
   const rematchBtn = document.getElementById('rematch-btn');
   const leaveBtn = document.getElementById('leave-btn');
   const canvas = document.getElementById('board');
+  const resultScreen = document.getElementById('result-screen');
+  const resultKicker = document.getElementById('result-kicker');
+  const resultTitle = document.getElementById('result-title');
+  const resultDetail = document.getElementById('result-detail');
   const board = window.LiarsBoard.createBoard(canvas);
 
   const socket = io();
@@ -103,7 +107,12 @@
   function startTimer() {
     stopTimer();
     renderTimer();
-    timerTick = setInterval(renderTimer, 250);
+    timerTick = setInterval(() => {
+      renderTimer();
+      if (view) {
+        renderResult(view);
+      }
+    }, 250);
   }
 
   function warningText(value) {
@@ -114,6 +123,42 @@
     if (result === 'truth') return 'true';
     if (result === 'lie') return 'lie';
     return 'no warning';
+  }
+
+  function renderResult(current) {
+    const reveal = current.lastReveal;
+    const show =
+      reveal &&
+      document.body.dataset.revealBusy !== '1' &&
+      (current.phase === 'roundResult' || current.phase === 'matchOver');
+    resultScreen.hidden = !show;
+    if (!show) {
+      return;
+    }
+    const you = current.you.seat;
+    if (current.phase === 'matchOver') {
+      const won = current.matchWinner === you;
+      resultKicker.textContent = 'Match over';
+      resultTitle.textContent = won ? 'You won the match' : 'You lost the match';
+      resultDetail.textContent = `Score: you ${current.scores[you]}, opponent ${current.scores[current.opponent.seat]}.`;
+      resultScreen.dataset.outcome = won ? 'win' : 'loss';
+      return;
+    }
+    if (reveal.replay) {
+      resultKicker.textContent = 'Round replay';
+      resultTitle.textContent = 'Both players sank';
+      resultDetail.textContent = 'The round will be replayed.';
+      resultScreen.dataset.outcome = 'replay';
+      return;
+    }
+    const won = reveal.roundWinner === you;
+    const seconds = current.deadline
+      ? Math.max(0, Math.ceil((current.deadline - Date.now()) / 1000))
+      : current.timerSeconds;
+    resultKicker.textContent = 'Round over';
+    resultTitle.textContent = won ? 'You won the round' : 'You lost the round';
+    resultDetail.textContent = `Score: you ${current.scores[you]}, opponent ${current.scores[current.opponent.seat]}. Next round in ${seconds}s.`;
+    resultScreen.dataset.outcome = won ? 'win' : 'loss';
   }
 
   function renderReveal(current) {
@@ -199,6 +244,7 @@
     renderReveal(next);
     renderActions(next);
     board.setView(next);
+    renderResult(next);
     startTimer();
   }
 
@@ -305,6 +351,12 @@
   window.addEventListener('resize', () => {
     if (view) {
       board.resize();
+    }
+  });
+
+  window.addEventListener('liars-reveal', () => {
+    if (view) {
+      renderResult(view);
     }
   });
 

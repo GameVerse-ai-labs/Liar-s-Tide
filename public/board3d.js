@@ -16,13 +16,13 @@ const CRACKED = {
   stone: 'stone-tile-cracked.glb',
 };
 
-const DIM_MS = 280;
-const HOP_MS = 520;
-const PAUSE_MS = 1000;
-const SHAKE_MS = 500;
-const CRACK_MS = 220;
-const TILT_MS = 280;
-const SLIDE_MS = 520;
+const DIM_MS = 420;
+const HOP_MS = 780;
+const PAUSE_MS = 1400;
+const SHAKE_MS = 1100;
+const CRACK_MS = 700;
+const TILT_MS = 800;
+const SLIDE_MS = 1200;
 const BOTTLE_MS = 900;
 
 function tileName(col, row) {
@@ -669,9 +669,15 @@ function createBoard3D(canvas, wrap) {
     }
   }
 
+  function markRevealBusy(busy) {
+    document.body.dataset.revealBusy = busy ? '1' : '0';
+    window.dispatchEvent(new Event('liars-reveal'));
+  }
+
   function finishSequence() {
     clearFx();
     sequence = null;
+    markRevealBusy(false);
     dim.style.opacity = '0';
     if (pendingView) {
       shown = snapshot(pendingView);
@@ -692,6 +698,7 @@ function createBoard3D(canvas, wrap) {
     const toYou = reveal.moves[next.you.seat];
     const toOpp = reveal.moves[next.opponent.seat];
     pendingView = next;
+    markRevealBusy(true);
 
     if (reducedMotion) {
       shown = snapshot(next);
@@ -930,7 +937,13 @@ function createBoard3D(canvas, wrap) {
       start();
       return;
     }
-    if (key && key !== lastRevealKey && next.lastReveal && next.lastReveal.sunkNow.length) {
+    if (
+      key &&
+      key !== lastRevealKey &&
+      next.lastReveal &&
+      next.lastReveal.sunkNow.length &&
+      next.lastReveal.sunkNow.every((tile) => (next.sunk || []).includes(tile))
+    ) {
       lastRevealKey = key;
       if (next.phase === 'move' || next.warnings) {
         bottleUntil = performance.now() + BOTTLE_MS;

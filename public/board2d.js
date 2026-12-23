@@ -1,9 +1,9 @@
 (() => {
   const FILES = ['A', 'B', 'C', 'D', 'E'];
-  const SHAKE_MS = 500;
-  const CRACK_MS = 220;
-  const TILT_MS = 280;
-  const SLIDE_MS = 520;
+  const SHAKE_MS = 1100;
+  const CRACK_MS = 700;
+  const TILT_MS = 800;
+  const SLIDE_MS = 1200;
   const SINK_MS = SHAKE_MS + CRACK_MS + TILT_MS + SLIDE_MS;
 
   function tileName(col, row) {
@@ -501,6 +501,8 @@
         return stateForTile && stateForTile.done;
       })) {
         sinkAnims = [];
+        document.body.dataset.revealBusy = '0';
+        window.dispatchEvent(new Event('liars-reveal'));
         if (pendingView) {
           committed = snapshotFromView(pendingView);
           pendingView = null;
@@ -547,7 +549,13 @@
         return;
       }
 
-      if (key && key !== lastRevealKey && next.lastReveal && next.lastReveal.sunkNow.length) {
+      if (
+        key &&
+        key !== lastRevealKey &&
+        next.lastReveal &&
+        next.lastReveal.sunkNow.length &&
+        next.lastReveal.sunkNow.every((tile) => (next.sunk || []).includes(tile))
+      ) {
         lastRevealKey = key;
         const previous = committed;
         committed = {
@@ -563,10 +571,14 @@
         pendingView = next;
         const startAt = performance.now();
         sinkAnims = next.lastReveal.sunkNow.map((tile) => ({ tile, start: startAt }));
+        document.body.dataset.revealBusy = '1';
+        window.dispatchEvent(new Event('liars-reveal'));
         if (reducedMotion) {
           sinkAnims = [];
           committed = snapshotFromView(next);
           pendingView = null;
+          document.body.dataset.revealBusy = '0';
+          window.dispatchEvent(new Event('liars-reveal'));
         }
         start();
         return;
@@ -596,6 +608,8 @@
         sinkAnims = [];
         committed = snapshotFromView(pendingView);
         pendingView = null;
+        document.body.dataset.revealBusy = '0';
+        window.dispatchEvent(new Event('liars-reveal'));
       }
       start();
     });

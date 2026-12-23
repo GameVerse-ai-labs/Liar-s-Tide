@@ -71,6 +71,25 @@ describe('hidden information views', () => {
     assert.equal(waitingMove.you.move, undefined);
     assertNoSecretFields(waitingMove, 1, match);
   });
+
+  it('holds the finished round without sending the next threat', () => {
+    const match = createMatch({ rng: () => 0 });
+    sendWarning(match, 0, match.threats[1]);
+    sendWarning(match, 1, 'A1');
+    sendMove(match, 0, 'A1');
+    sendMove(match, 1, 'E5');
+    assert.equal(match.phase, 'roundResult');
+    const view0 = viewFor(match, 0);
+    const view1 = viewFor(match, 1);
+    assert.equal(view0.seenThreat, null);
+    assert.equal(view1.seenThreat, null);
+    assert.deepEqual(view0.warningTiles, []);
+    assert.deepEqual(view1.moveTiles, []);
+    assert.equal(view0.lastReveal.roundWinner, 1);
+    assert.equal(view1.lastReveal.roundWinner, 1);
+    assert.equal(view0.opponent.warning, undefined);
+    assert.equal(view1.you.warning, undefined);
+  });
 });
 
 describe('hidden information sockets', () => {

@@ -1,11 +1,13 @@
 :root {
-  color-scheme: light;
-  --bg: #f4f4f4;
-  --ink: #1a1a1a;
-  --muted: #444;
-  --line: #222;
-  --panel: #fff;
-  --error: #9b1c1c;
+  color-scheme: dark;
+  --bg: #08111c;
+  --ink: #f4efe4;
+  --muted: #b7c3d1;
+  --line: #2c4664;
+  --panel: #102033;
+  --error: #ff8d84;
+  --accent: #e2b15a;
+  --accent-ink: #1b1408;
 }
 
 * {
@@ -43,9 +45,11 @@ h2 {
 
 .panel {
   background: var(--panel);
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
   padding: 1rem;
   margin-bottom: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
 }
 
 .hint,
@@ -96,12 +100,23 @@ input {
 
 button {
   min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
+  padding: 0.55rem 1rem;
+  border: 1px solid #8d6a2f;
+  border-radius: 0.55rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
   cursor: pointer;
   width: 100%;
+}
+
+.tile-actions button,
+#stay-btn,
+#leave-btn {
+  background: #173049;
+  color: var(--ink);
+  border-color: #3d5d80;
+  font-weight: 600;
 }
 
 button:disabled {
@@ -111,7 +126,7 @@ button:disabled {
 
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid #1a1a1a;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -129,6 +144,9 @@ input {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: #0b1828;
+  color: var(--ink);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   font-size: 1.1rem;
@@ -209,6 +227,62 @@ input {
   opacity: 0;
   pointer-events: none;
   transition: opacity 120ms linear;
+}
+
+.result-screen {
+  position: absolute;
+  inset: 0.7rem;
+  z-index: 4;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  text-align: center;
+  color: #f4efe4;
+  background: rgba(6, 12, 22, 0.92);
+  border: 1px solid rgba(226, 177, 90, 0.55);
+  border-radius: 0.7rem;
+  pointer-events: none;
+}
+
+.result-screen[hidden] {
+  display: none;
+}
+
+.board-wrap:has(.result-screen:not([hidden])) .board-labels,
+.board-wrap:has(.result-screen:not([hidden])) .bottle-note {
+  visibility: hidden;
+}
+
+.result-kicker,
+.result-title,
+.result-detail {
+  margin: 0;
+}
+
+.result-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #d7c39a;
+}
+
+.result-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.result-screen[data-outcome='win'] .result-title {
+  color: #f0c56a;
+}
+
+.result-screen[data-outcome='loss'] .result-title {
+  color: #ff8d84;
+}
+
+.result-detail {
+  color: #d5deea;
 }
 
 .bottle-note {
