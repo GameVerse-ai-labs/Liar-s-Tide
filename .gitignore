@@ -2,3 +2,7 @@ node_modules/
 .DS_Store
 npm-debug.log*
 .env
+blender/.venv/
+blender/.linux-blender/
+blender/__pycache__/
+__pycache__/

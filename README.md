@@ -19,6 +19,26 @@ npm test
 
 The tests cover the match rules and check that hidden information is not sent to the wrong player.
 
+## Regenerate the Blender models
+
+This stage stores a grass tile and a hooded figure. The game still draws the 2D board. The models are not loaded yet.
+
+```bash
+sh blender/setup.sh
+blender/.venv/bin/python blender/build_all.py
+```
+
+If `blender/.venv` is missing, `setup.sh` tries an official Linux build, then apt, then the `bpy` package with Python 3.13. On this workspace the working runtime is `bpy` 5.3.1.
+
+The scripts write:
+
+- `public/models/grass-tile.glb`
+- `public/models/hooded-figure.glb`
+- `blender/previews/grass-tile.png`
+- `blender/previews/hooded-figure.png`
+
+The figure uses materials named `Cloak` and `Lantern`, so those colors can be changed later. Its animations are `idle`, `hop`, and `sink`.
+
 ## See the restyled board in two browser tabs
 
 1. Start the server and open two tabs at [http://localhost:3000](http://localhost:3000).
