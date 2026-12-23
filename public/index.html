@@ -2,13 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Liar's Tide</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="page">
-      <h1>Liar's Tide</h1>
+      <div class="top-bar">
+        <h1>Liar's Tide</h1>
+        <button id="mute-btn" type="button" aria-pressed="false">Sound on</button>
+      </div>
+      <p id="connection-status" class="connection-status" hidden></p>
 
       <section id="how-to" class="panel" aria-labelledby="how-heading">
         <h2 id="how-heading">How to play</h2>
@@ -59,6 +63,7 @@
           <p><span class="label">Score</span> <strong id="score-label"></strong></p>
           <p id="instruction" class="instruction"></p>
         </div>
+        <p id="pause-banner" class="pause-banner" hidden></p>
         <p id="seen-threat" class="status"></p>
         <p id="reveal-line" class="status"></p>
         <div class="board-wrap">
@@ -78,6 +83,7 @@
     </main>
 
     <script src="/socket.io/socket.io.js"></script>
+    <script src="/sound.js"></script>
     <script src="/board2d.js"></script>
     <script type="module" src="/board.js"></script>
     <script defer src="/app.js"></script>
