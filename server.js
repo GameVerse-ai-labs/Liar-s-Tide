@@ -18,6 +18,7 @@ const {
 } = require('./game/engine');
 const { viewFor, waitingView } = require('./game/view');
 const { DISCONNECT_MS } = require('./game/tiles');
+const { createReportStore } = require('./game/reports');
 
 const PORT = Number(process.env.PORT) || 3000;
 const CODE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -53,8 +54,31 @@ function createGameServer(options = {}) {
   const io = new Server(server);
   const matchOptions = options.matchOptions || {};
   const disconnectMs = options.disconnectMs || DISCONNECT_MS;
+  const reports = createReportStore(
+    options.reportsPath || path.join(__dirname, 'data', 'reports.json')
+  );
 
+  app.use(express.json({ limit: '32kb' }));
   app.use(express.static(path.join(__dirname, 'public')));
+
+  app.get('/api/reports', (_req, res) => {
+    res.json({ ok: true, reports: reports.list() });
+  });
+
+  app.post('/api/reports', (req, res) => {
+    const result = reports.create(req.body || {});
+    res.status(result.ok ? 201 : 400).json(result);
+  });
+
+  app.post('/api/reports/:id/progress', (req, res) => {
+    const result = reports.markInProgress(req.params.id);
+    res.status(result.ok ? 200 : 400).json(result);
+  });
+
+  app.post('/api/reports/:id/close', (req, res) => {
+    const result = reports.close(req.params.id, req.body || {});
+    res.status(result.ok ? 200 : 400).json(result);
+  });
 
   function reply(ack, socket, event, payload) {
     if (typeof ack === 'function') {
@@ -433,7 +457,7 @@ function createGameServer(options = {}) {
     });
   }
 
-  return { app, server, io, rooms, close };
+  return { app, server, io, rooms, reports, close };
 }
 
 if (require.main === module) {

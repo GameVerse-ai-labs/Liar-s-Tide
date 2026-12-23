@@ -76,3 +76,7 @@ If a player disconnects, the match pauses for 60 seconds so they can rejoin the 
 Use **Sound on** or **Sound off** to mute the warning, move, sink, and win or lose sounds. On a phone, the match buttons stay large enough to tap, and the board uses the screen width.
 
 Rooms live in memory. Restarting the server clears them.
+
+The **Feedback** button stays in the bottom left on every screen. A player can send a name, a kind (bug, feature idea, or other), and a short description. The page then says the report was received. Reports are saved in `data/reports.json`, so a server restart does not erase them. Each report has an id, player name, kind, description, status, and time. New reports start as open.
+
+Open [http://localhost:3000/reports.html](http://localhost:3000/reports.html) to mark a report in progress, or to close it with the pull request link, merge commit, feature commit, and changed files.

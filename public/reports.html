@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Liar's Tide reports</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="top-bar">
+        <h1>Reports</h1>
+        <a class="text-link" href="/">Back to the game</a>
+      </div>
+      <p class="hint">Mark a report in progress, or close it after the fix is merged. Closing needs the pull request link, merge commit, feature commit, and changed files.</p>
+      <p id="reports-error" class="error" role="alert" hidden></p>
+      <div id="reports-list"></div>
+    </main>
+
+    <button id="feedback-btn" class="feedback-btn" type="button">Feedback</button>
+    <div id="feedback-panel" class="feedback-panel" hidden>
+      <form id="feedback-form" class="feedback-form panel">
+        <h2 id="feedback-heading">Send feedback</h2>
+        <label for="feedback-name">Player name</label>
+        <input id="feedback-name" name="playerName" type="text" maxlength="40" autocomplete="nickname" required />
+        <label for="feedback-kind">Kind</label>
+        <select id="feedback-kind" name="kind" required>
+          <option value="bug">Bug</option>
+          <option value="feature">Feature idea</option>
+          <option value="other">Other</option>
+        </select>
+        <label for="feedback-description">Short description</label>
+        <textarea id="feedback-description" name="description" maxlength="500" rows="4" required></textarea>
+        <p id="feedback-error" class="error" role="alert" hidden></p>
+        <p id="feedback-success" class="feedback-success" hidden>Your report was received.</p>
+        <div class="feedback-actions">
+          <button id="feedback-submit" type="submit">Send report</button>
+          <button id="feedback-close" type="button">Close</button>
+        </div>
+      </form>
+    </div>
+
+    <script defer src="/feedback.js"></script>
+    <script defer src="/reports.js"></script>
+  </body>
+</html>
